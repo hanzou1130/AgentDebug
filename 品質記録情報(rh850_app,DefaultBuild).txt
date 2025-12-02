@@ -1,0 +1,257 @@
+品質記録情報
+2025年12月2日 23:38:22
+
+------ ビルド開始(rh850_app, DefaultBuild) ------
+C:\Program Files (x86)\Renesas Electronics\CS+\CC\CC-RH\V2.07.00\Bin\ccrh.exe main.c system_rh850f1kms1.c -Xobj_path=DefaultBuild -Xcpu=g3k -g -g_line -lang=c99 -use_recipf -c -MAKEUD=DefaultBuild -Xexec_time=C:\Users\baoma\AppData\Local\Temp\CSPlusBuildTool_f7b871042c7c4b4b8c83745d8343c58epd0cc4dv.b14 -Xmsg_lang=japanese
+C:\Program Files (x86)\Renesas Electronics\CS+\CC\CC-RH\V2.07.00\Bin\ccrh.exe startup_rh850f1kms1.asm -Xobj_path=DefaultBuild -Xcpu=g3k -g -c -MAKEUD=DefaultBuild -Xexec_time=C:\Users\baoma\AppData\Local\Temp\CSPlusBuildTool_e89220d33f14426ab17bd5f4a42deb0edtssog4p.h1a -Xmsg_lang=japanese
+C:\Program Files (x86)\Renesas Electronics\CS+\CC\CC-RH\V2.07.00\Bin\rlink.exe -MAKEUD=DefaultBuild\rh850_app.lk.ud -subcommand=DefaultBuild\rh850_app.clnk
+W0561017:Paid license of CC-RH V2 is not found, and the evaluation period has expired. Please consider purchasing the product.
+W0561322:Section alignment mismatch : ".text"
+W0561100:Cannot find ".stack" specified in option "start"
+W0561120:Section address is not assigned to ".stack_section"
+W0561017:Paid license of CC-RH V2 is not found, and the evaluation period has expired. Please consider purchasing the product.
+Renesas Optimizing Linker Completed
+------ ビルド終了(エラー:0個, 警告:5個)(rh850_app, DefaultBuild) ------
+
+--- CommandFile 1 ---
+DefaultBuild\rh850_app.clnk :
+-input=DefaultBuild\startup_rh850f1kms1.obj
+-input=DefaultBuild\main.obj
+-input=DefaultBuild\system_rh850f1kms1.obj
+-debug
+-nocompress
+-NOOPtimize
+-define=__sdata_start=FEDF8000,__sdata_end=FEDF9000,__sbss_start=FEDF9000,__sbss_end=FEDFF000,__sidata_start=00010000
+-output=DefaultBuild\rh850_app.abs
+-library=v850e3v5\libc.lib
+-library=v850e3v5\softfloat\libm.lib
+-library=v850e3v5\softfloat\libmf.lib
+-list=DefaultBuild\rh850_app.map
+-start=.reset_vec,.exception_vec,.text,.const,.data.R/00000000,.data,.bss,.stack/FEDF8000
+-rom=.data=.data.R
+-memory=high
+-nologo
+-end
+-input=DefaultBuild\rh850_app.abs
+-output=DefaultBuild\rh850_app.mot
+-form=stype
+-exit
+
+
+--- SHA1 hash value of output files ---
+C:\AgentDebug\DefaultBuild\rh850_app.abs: dff26b4353d2d2431f5392a7a4c46d3bc29ea6a2
+C:\AgentDebug\DefaultBuild\rh850_app.mot: b7532eaf0cda56598527a14ac692bd7dee3ca95a
+
+
+--- システム情報 ---
+*OS バージョン
+ Microsoft Windows 11 Home (-, 10.0.26100, WOW64)
+*言語
+ 日本語 (日本)
+*.NET Framework バージョン
+ Microsoft .NET Framework 4 [.NET 4.8 or later] (533320)
+*WebView2 バージョン
+ 142.0.3595.94
+
+--- アプリケーション情報 ---
+*製品名
+ CS+ for CC
+*パッケージ・バージョン
+ V8.14.00  [02 Jun 2025]
+*バージョン
+ V9.14.00.04 [25 Apr 2025]
+*アセンブリ・バージョン
+ 3.12.10.1
+*拠点情報
+ Japan
+*製品ライセンス
+ 
+*実行場所
+ C:\Program Files (x86)\Renesas Electronics\CS+\CC
+*メモリ使用量
+ *プライベート・ワーキング・セット
+  323 MB
+ *GDIオブジェクト数
+  2064
+ *USERオブジェクト数
+  1005
+ *開いているファイル
+  2 editors, 2 files, 9 KB
+
+--- ビルド・ツール・プラグイン情報 ---
+RH850ビルド・ツールCC-RH用プラグイン
+ *バージョン
+  V8.14.00.01 [10 Apr 2025]
+ *アセンブリ・バージョン
+  1.1.10.12
+ *DLL ファイル名
+  BuildToolCCRH.dll
+RL78ビルド・ツールCC-RL用プラグイン
+ *バージョン
+  V8.14.00.01 [10 Apr 2025]
+ *アセンブリ・バージョン
+  1.0.0.0
+ *DLL ファイル名
+  BuildToolCCRL.dll
+RXビルド・ツールCC-RX用プラグイン
+ *バージョン
+  V8.14.00.01 [10 Apr 2025]
+ *アセンブリ・バージョン
+  3.12.10.1
+ *DLL ファイル名
+  BuildToolCCRX.dll
+RH850ビルド・ツールGHS CCRH850用プラグイン
+ *バージョン
+  V1.11.00.01 [18 Apr 2025]
+ *アセンブリ・バージョン
+  1.0.0.0
+ *DLL ファイル名
+  BuildToolGHSCCRH850.dll
+
+--- デバッグ・ツール・プラグイン情報 ---
+デバッガ・コレクション・プラグイン
+ *バージョン
+  V8.14.00.02 [08 May 2025]
+ *アセンブリ・バージョン
+  2.12.10.1
+ *DLL ファイル名
+  DebugToolCollection.dll
+
+--- その他のプラグイン情報 ---
+RH850用コード生成
+ *バージョン
+  V1.02.02.05 [25 May 2018]
+ *アセンブリ・バージョン
+  1.0.0.0
+ *DLL ファイル名
+  CodeGeneratorRH850.dll
+コード生成プラグイン
+ *バージョン
+  V4.08.06.01 [28 Oct 2022]
+ *アセンブリ・バージョン
+  3.0.0.0
+ *DLL ファイル名
+  CodePart.dll
+コード生成／端子図プラグイン
+ *バージョン
+  V2.10.07.02 [08 Nov 2021]
+ *アセンブリ・バージョン
+  1.0.0.0
+ *DLL ファイル名
+  CodePart2.dll
+デバッグ・コンソール・プラグイン
+ *バージョン
+  V8.09.00.03 [24 Nov 2022]
+ *アセンブリ・バージョン
+  8.9.0.0
+ *DLL ファイル名
+  DebugConsole.dll
+Quick and Effective tool solution - QE
+ *バージョン
+  V9.14.00.02 [08 Apr 2025]
+ *アセンブリ・バージョン
+  1.15.10.16
+ *DLL ファイル名
+  InCarTools.dll
+端子配置プラグイン
+ *バージョン
+  V1.54.01.01 [31 Jul 2014]
+ *アセンブリ・バージョン
+  1.6.10.23
+ *DLL ファイル名
+  PinConfig.dll
+プログラム解析プラグイン
+ *バージョン
+  V4.13.00.03 [24 May 2023]
+ *アセンブリ・バージョン
+  3.12.11.9
+ *DLL ファイル名
+  ProgramAnalyzer.dll
+IronPythonコンソール・プラグイン
+ *バージョン
+  V1.49.00.02 [08 Nov 2024]
+ *アセンブリ・バージョン
+  1.6.10.23
+ *DLL ファイル名
+  PythonConsole.dll
+エディタ・パネル
+ *バージョン
+  V1.21.00.01 [09 Apr 2025]
+ *アセンブリ・バージョン
+  1.1.0.0
+ *DLL ファイル名
+  SEditor.dll
+スタック見積もりツール
+ *バージョン
+  V1.05.00.02 [30 Jul 2014]
+ *アセンブリ・バージョン
+  1.30.11.15
+ *DLL ファイル名
+  Stk.dll
+アップデート・マネージャ・プラグイン
+ *バージョン
+  V2.05.00.04 [30 May 2025]
+ *アセンブリ・バージョン
+  1.25.4.17
+ *DLL ファイル名
+  Update.dll
+
+デバッグ・ツール共通インタフェース
+ *バージョン
+  V8.14.00.02 [08 May 2025]
+ *アセンブリ・バージョン
+  3.12.10.1
+ *DLL ファイル名
+  CommonDebuggerInterface.dll
+デバイス情報共通インタフェース
+ *バージョン
+  V9.14.00.02 [08 Apr 2025]
+ *アセンブリ・バージョン
+  3.0.0.0
+ *DLL ファイル名
+  DeviceInformation.dll
+
+--- メイン・プロジェクト情報 ---
+C:\AgentDebug\rh850_app.mtpj
+マイクロコントローラ情報
+ *R7F701692
+  *ファイル名: バージョン
+   RH850_Productlist.xml: V8.140000
+   R7F701692_common.xml: V1.40.00.XX.XX
+   DR7F701692.DVF: V1.40
+   -: -
+   -: -
+  
+
+ビルド・ツール情報
+ *CC-RH
+   * プラグイン(*.dll)のバージョン
+     V8.14.00.02 [10 Apr 2025]
+   * コンパイラ・パッケージのバージョン
+     V2.07.00
+  
+
+デバッグ・ツール情報
+ *RH850 E2
+  Debugger Library V8.14.00.02 [08 May 2025]
+  RH850G3 Executor V4.11.00.01
+  E1/E20/E2 RH850  F/W V.1.06.00.000
+  Control Board V.1.03.00.011 Rev.0005 FPGA Version V03.00
+  
+
+その他のツール情報
+ *なし
+
+ *なし
+
+ *なし
+
+ *なし
+
+ *プログラム解析
+  *バージョン
+   V4.13.00.03 [24 May 2023]
+
+ *なし
+
+

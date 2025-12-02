@@ -1,0 +1,160 @@
+
+Renesas Optimizing Linker W3.07.00  [06 Dec 2024]
+   Copyright (C) 2011, 2024 Renesas Electronics Corporation
+Usage:   rlink[ {<file name>| <option spec.>}...]
+                 <option spec.>:-<option>[=<parameter>[,...]]
+ Options:
+---------------------------- [File specification] ------------------------------
+-LIBrary=<file>[,...]               Input library files
+-Binary=<sub>[,...]                 Input binary files
+   <sub>: <file>(<section>[:<boundary alignment>][/<attribute>][,<symbol>])
+   <attribute> :{CODE|DATA|CALLT0|TEXT|TEXTF|TEXTF_UNIT64KP|
+                 CONST|CONSTF|SDATA|DATAF|OPT_BYTE|SECUR_ID}
+-DEVICE=<file>                      Use device file
+-ORIGINAL_ABS=<file>                Original absolute file
+---------------------------- [Message specification] ---------------------------
+-Message                            Enable all information messages
+-NOMessage[=<n>[-<m>][,...]]        Disable specified information messages
+-CHange_message=<sub>[,...]         Change message level (I <-> W <-> E)
+   <sub>: <level>[=<n>[-<m>][,...]]
+   <level>: {Information | Warning | Error}
+-[NO]LOgo                           Suppress copyright message
+-MSg_unused                         Notify unused symbol
+-Total_size                         Display total section size
+-VERBOSE=<sub>[,...]                Display verbose information
+   <sub>: CRC
+---------------------------- [Control output file] -----------------------------
+-OUtput=<sub>[,...]                 Specify output files
+   <sub>: <file>[={<range> | /<load> | <range>/<load>}]
+   <range>: {<start>-<end> | <section>[:...]}
+-FOrm=<sub>                         Output file type
+   <sub>: {Absolute | Relocate | Object | ABS_UPDATE |
+           Hexadecimal | Stype | Binary | Library[={S|U}]}
+-REcord=<sub>                       Unify record type
+   <sub>: {H16 | H20 | H32 | S1 | S2 | S3}
+-END_RECORD=<sub>                   Unify end record type
+   <sub>: {S7 | S8 | S9}
+-S9                                 Output s9 at end record
+-BYte_count=<value>                 Specify byte count
+-FIX_RECORD_LENGTH_AND_ALIGN=<boundary alignment>
+                                    Output hex file with fixed number of data
+                                    from aligned start address
+-SPace[={<value> | Random}]         Specify value filled in unused area
+-CRc=<sub>                          Generate CRC code
+   <sub>: <addr>=<range>[,...][/<algorithm>][(<value>)][:<output>]
+   <range>: {<start>-<end>|<section>}
+   <algorithm>: {CCITT|16-CCITT-MSB|16-CCITT-MSB-LITTLE-2|16-CCITT-MSB-LITTLE-4
+                 |16-CCITT-LSB|16|SENT-MSB|32-ETHERNET}
+   <output>: {BIG|LITTLE}[-<size>-<start_offset>]
+-PADDING                            Infill the padding
+-ALIGNED_SECTION=<section>[,...]    Specify section alignment
+-JUMP_ENTRIES_FOR_PIC=<sub>[,...]   Create jump table definition file
+   <sub>: <section>
+-OVERRUN_FETCH                      Generate section for overrun fetch
+-RESERVE_PREFETCH_AREA              Generate section for prefetch
+-UPDATE_FUNCTION=<sub>[,...]        Update function
+   <sub>: <symbol>[(<section>|<addr>)]
+-GCFU_BLOCK_SIZE=<sub>              Block size for GCFU
+   <sub>: {8192 | 16384 | 32768 | 65536 | 131072}
+-GCFU_REPLACE_SECTION=<section>     Replace section for GCFU
+-GCFU_TABLE_SECTION=<section>       Change table section for GCFU
+-GCFU_TABLE_ENTRY_SECTION=<section> Change table entry section for GCFU
+---------------------------- [Debug options] -----------------------------------
+-[NO]DEBug                          Generate debugging information
+-SDebug                             Generate degugging information in .dbg file
+-STRip                              Delete debugging information
+-[NO]COmpress                       Compression of debugging information
+---------------------------- [Code generation options] -------------------------
+-CPu=<sub>                          Check memory allocation
+   <sub>: {{ROm|RAm|FIX}=<start>-<end>[,...]
+     | STRIDE}
+-CHECK_OUTPUT_ROM_AREA              Check memory allocation in Internal ROM
+-STARt=<sub>[,...]                  Specify section address
+   <sub>: [(]<section>[{:|,}<section>[)][,...]][/<addr>]
+-AUTO_SECTION_LAYOUT                Automatic allocation of the section address
+-SPLIT_SECTION                      Assign section by module
+-STRIDE_DSP_MEMORY_AREA             Stride DSP MEMORY AREA
+-ROm=<section1>=<section2>[,...]    Specify initialized data section
+-ENTry={<symbol>|<addr>}            Specify execution start address
+-CONTIGUOUS_SECTION=<section>[,...] Specify contiguous section
+-CHECK_64K_ONLY                     Change the check of 64K-1 to the check of 64K
+-SELF[W]                            Check SELFRAM area
+-OCDTR[W]                           Check SELFRAM and TRACERAM area
+-OCDHPI[W]                          Check SELFRAM,TRACERAM and HPIRAM area
+-STRIDE_SELF_AREA                   Stride SELFRAM area
+-STRIDE_OCDTR_AREA                  Stride TRACERAM area
+-STRIDE_OCDHPI_AREA                 Stride HPIRAM area
+-AVOID_SADDR_STACK                  Avoid SADDR area from stack allocation
+-DSP_MEMORY_AREA                    Exclude DSP MEMORY AREA
+-NO_CHECK_SECTION_LAYOUT            Suppress checking section layout
+---------------------------- [Optimization options] ----------------------------
+-OPtimize[=<sub>[,...]]             Optimization control
+   <sub>: {SYmbol_delete            Delete unused symbol
+     | SAMe_code                    Unify common code
+     | Branch                       Optimize branch size
+     | SHort_format                 Minimize addressing mode
+     | SPeed                        Optimize for speed (=sy,b,sh)
+     | SAFe}                        Safe optimization (=b,sh)
+-NOOPtimize                         Not optimization
+-SAMESize=<size>                    Size of common code
+-SYmbol_forbid=<symbol>[,...]       Forbid to delete unused symbol
+-SAMECode_forbid=<symbol>[,...]     Forbid common code unify optimization
+-Absolute_forbid=                   Forbid optimization of <address>
+   <addr>[+<size>][,...]
+-SEction_forbid=<sub>[,...]         Forbid optimization of <section>
+   <sub>: { [<file>](<section>[,...])
+     | [<module>](<section>[,...]) }
+-ALLOW_OPTIMIZE_ENTRY_BLOCK         Allow optimization entry block
+---------------------------- [Listing file options] ----------------------------
+-LISt[=<file>]                      Create listing file and specify name
+-SHow[=<sub>[,...]]                 Specify listing contents
+   <sub>: {SYmbol | Reference | SEction | Xreference | Total_size | VECTOR |
+           STRUCT | RELOCATION_ATTRIBUTE | CFI | ALL}
+---------------------------- [Miscellaneous options] ---------------------------
+-MAp[=<file>]                       Output map file for compiler optimizing
+-REName=<sub>[,...]                 Rename symbol and section
+   <sub>: {[<file>](<symbol>=<name>[,...])
+     | [<file>](<section>=<name>[,...])
+     | [<module>](<symbol>=<name>[,...])
+     | [<module>](<section>=<name>[,...])}
+-DELete=<sub>[,...]                 Delete symbol
+   <sub>: {<module> | [<file>](<symbol>[,...])}
+-DEFine=<sub>[,...]                 Forcibly define external reference symbol
+   <sub>: <symbol1>={<symbol2> | <value>}
+-LIB_REName=<sub>[,...]             Rename symbol and section for library
+   <sub>: {[<file>[|<module>[...]]](<symbol>=<name>[,...])
+          {[<file>[|<module>[...]]](<section>=<name>[,...])
+-REPlace=<sub>[,...]                Replace modules
+   <sub>: <file>[(<module>[,...])]
+-EXTract=<module>[,...]             Extract modules from library
+-ALLOW_DUPLICATE_MODULE_NAME        Allow duplicate module name
+-FSymbol=<section>[,...]            Create symbol address definition file
+-STACk                              Create stack size information file
+-SUbcommand=<file>                  Specify subcommand file
+-NOPRElink                          Suppress invocation prelinker
+-MEMory[={High | Low}]              Specify memory use during linkage
+-Hide                               Hide local symbol names
+-VECTN=<sub>[,<sub>...]             Set address to vector table
+   <sub>: <vector no.>={<symbol> | <addr>}
+-VECT={<symbol> | <addr>}           Fill empty of vector table
+-SPLIT_VECT                         Create split vector table
+-USER_OPT_BYTE=<value>              Set user option byte
+-OCDBG=<value>                      Set On-chip debug option byte
+-SECURITY_OPT_BYTE=<value>          Set security option byte
+-DEBUG_MONITOR[=<start>-<end>]      Specify debug monitor area
+-RRM=<addr>                         Specify RRM/DMM work area
+-SECURITY_ID=<value>                Set security id value
+-FLASH_SECURITY_ID=<value>          Set flash security id value
+-CREATE_UNFILLED_AREA               Makes spaces created by .OFFSET unfilled
+-CHECK_DEVICE                       Check device file
+-VFINFO[=[file][(<sub>[,...])]]     Create variable function information file
+   <sub>: {callt | near | rom_forbid | far_forbid}
+-CFI                                Create function list for CFI
+-CFI_ADD_Func=<sub>[,...]           Set symbol to function list for CFI
+   <sub>: {<symbol> | <address>}
+-CFI_IGNORE_Module=<sub>            Ignore function list for CFI
+   <sub>: <file>[(<module>[,...])][,...]
+-RAM_INIT_TABLE_SECTION             Generate RAM initialize information table section
+-ALLOW_NO_SECTION_SYMBOL            Allow no section symbol
+-EDITION={STD}                      Specify license edition to limit function
+

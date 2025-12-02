@@ -1,0 +1,32 @@
+RH850 Family Assembler V2.07.00.03 [19 Nov 2024]
+   Copyright (C) 2011, 2024 Renesas Electronics Corporation
+-------------------------------------------------------------------------------
+-V                     バージョン表示
+-h                     オプションの説明の表示
+-ofile                 出力ファイル名の指定
+-Xobj_path[=path]      オブジェクト・ファイルの保存先指定
+-Xprn_path[=path]      アセンブル・リスト・ファイルの保存先指定
+-g                     ソース・デバッグ用情報の出力
+-Xcommon=series        マイクロコントローラ共通オブジェクト生成の指定
+-Xcpu=core            CPUコアの指定
+-goptimize             モジュール間最適化
+-Dname[=def][,name[=def]]...
+                       プリプロセッサ・マクロ／アセンブラ・シンボルの定義
+-Uname[,name]...       -Dオプションの無効化
+-Ipath[,path]...       インクルード・ファイルを検索するフォルダの指定
+-Xcharacter_set=code   文字コードの指定
+-Xreg_mode=mode        レジスタ・モードの指定
+-Xasm_far_jump         アセンブラ・ソース・ファイルに対する
+                       far jump出力制御
+-Xerror_file=file      エラー・メッセージのファイル出力
+-Xwarning=num[,num]...または-Xwarning=num1-num2
+                       警告メッセージの個別出力指定
+-Xno_warning=num[,num]...または-Xno_warning=num1-num2
+                       警告メッセージの個別抑止指定
+-Xreserve_r2           r2レジスタの予約指定
+-Xep=mode              epレジスタの使い方指定
+-pic                   PICコードの生成
+-pirod                 PIRODコードの生成
+-pid                   PIDコードの生成
+-------------------------------------------------------------------------------
+@file                  サブコマンド・ファイルの指定の指定

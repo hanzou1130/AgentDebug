@@ -1,0 +1,20 @@
+; RH850F1KMS-1 Linker Directive File
+
+; Section Placement
+-start=.reset_vec/00000000
+-start=.exception_vec/00000080
+-start=.text,.const,.rodata/00000400
+-start=.data,.sdata/FEDF8000
+-start=.bss,.sbss/FEDF9000
+-start=.stack_section/FEDFF000
+
+; ROM to RAM mapping
+-rom=.data=.data.R
+-rom=.sdata=.sdata.R
+
+; Symbol definitions for startup code
+-define=__sdata_start=FEDF8000
+-define=__sdata_end=FEDF9000
+-define=__sbss_start=FEDF9000
+-define=__sbss_end=FEDFF000
+-define=__sidata_start=00010000
