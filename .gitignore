@@ -1,16 +1,16 @@
 # Build directories
-build/
-output/
-DefaultBuild/
+# build/
+# output/
+# DefaultBuild/
 
 # Object files and libraries
-*.obj
-*.lib
-*.abs
-*.hex
-*.mot
-*.lst
-*.map
+# *.obj
+# *.lib
+# *.abs
+# *.hex
+# *.mot
+# *.lst
+# *.map
 
 # CS+ Project User files
 *.mtud
