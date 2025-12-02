@@ -1,9 +1,0 @@
-AIの出力は日本語
-処理ごとに報告する
-
--CPU: RH850F1KMS-1
--Tool: Build Renesas CS+
--Debug:Renesas CS+ Debugger
--Manual: REN_r01uh0684jj0130-rh850f1kh-rh850f1km_MAH_20210930.pdf
-
-

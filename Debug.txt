@@ -1,2 +1,0 @@
--CPU:RH850F1KMS-1
--Debug:Renesas CS+ Debugger
